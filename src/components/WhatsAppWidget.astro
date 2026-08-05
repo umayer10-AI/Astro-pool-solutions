@@ -1,5 +1,4 @@
 ---
-import { MessageCircle } from '@lucide/astro';
 import { company } from '../data/site.js';
 
 const message = encodeURIComponent(`Hi ${company.name}, I would like a quote for swimming pool service in Singapore.`);
@@ -7,11 +6,12 @@ const href = `https://wa.me/${company.whatsapp.replace(/\D/g, '')}?text=${messag
 ---
 <a
   href={href}
-  class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-[#12a878] px-5 py-4 font-semibold text-white shadow-xl shadow-emerald-950/25 transition hover:-translate-y-0.5 hover:bg-[#0f9169]"
+  class="fixed bottom-5 right-5 z-50 inline-flex size-14 items-center justify-center rounded-full bg-[#12a878] text-white shadow-xl shadow-emerald-950/25 transition duration-300 hover:-translate-y-0.5 hover:bg-[#0f9169] hover:shadow-2xl hover:shadow-emerald-950/30 sm:size-16"
   aria-label={`Chat with ${company.name} on WhatsApp`}
   target="_blank"
   rel="noopener noreferrer"
 >
-  <MessageCircle size={21} />
-  <span class="hidden sm:inline">WhatsApp Quote</span>
+  <svg class="size-7 shrink-0 sm:size-8" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+    <path d="M16.04 3C8.86 3 3.02 8.82 3.02 15.97c0 2.28.6 4.51 1.74 6.47L3 29l6.72-1.76a13 13 0 0 0 6.31 1.61h.01c7.17 0 13.01-5.82 13.01-12.97C29.05 8.82 23.21 3 16.04 3Zm0 23.66h-.01a10.8 10.8 0 0 1-5.5-1.5l-.39-.23-3.99 1.04 1.07-3.88-.25-.4a10.74 10.74 0 0 1-1.65-5.72c0-5.94 4.86-10.78 10.83-10.78 2.89 0 5.61 1.13 7.65 3.16a10.7 10.7 0 0 1 3.17 7.63c0 5.94-4.86 10.78-10.83 10.78Zm5.94-8.08c-.33-.16-1.93-.95-2.23-1.06-.3-.11-.52-.16-.74.16-.22.33-.85 1.06-1.04 1.28-.19.22-.38.25-.7.08-.33-.16-1.38-.51-2.63-1.62a9.85 9.85 0 0 1-1.82-2.26c-.19-.33-.02-.5.14-.66.15-.15.33-.38.49-.57.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.57-.08-.16-.74-1.77-1.01-2.43-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.33-1.14 1.11-1.14 2.7 0 1.6 1.17 3.15 1.33 3.36.16.22 2.3 3.5 5.57 4.91.78.33 1.39.53 1.86.68.78.25 1.49.21 2.05.13.63-.09 1.93-.79 2.2-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.63-.38Z" />
+  </svg>
 </a>
