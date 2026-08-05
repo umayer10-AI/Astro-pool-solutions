@@ -3,7 +3,7 @@ import { ChevronDown, Menu, MessageCircle, Phone, X } from '@lucide/astro';
 import { company, serviceNavigation } from '../data/site.js';
 ---
 <header class="sticky top-0 z-50 border-b border-white/20 bg-white/90 backdrop-blur-xl">
-  <div class="container-page flex h-20 items-center justify-between gap-6">
+  <div class="container-page flex h-20 items-center justify-between gap-4 sm:gap-6">
     <a href="/" class="flex items-center gap-3" aria-label={`${company.name} home`}>
       <span class="grid size-11 place-items-center rounded-lg bg-[#073b5d] font-semibold text-white">AT</span>
       <span>
@@ -66,44 +66,54 @@ import { company, serviceNavigation } from '../data/site.js';
       <a class="rounded-full bg-[#073b5d] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#0a527f]" href="/contact">Get Free Quote</a>
     </div>
 
-    <button class="grid size-11 place-items-center rounded-lg border border-slate-200 lg:hidden" data-menu-button aria-label="Open menu" aria-expanded="false">
+    <button class="relative grid size-11 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-[#073b5d] shadow-sm transition hover:bg-cyan-50 lg:hidden" data-menu-button aria-label="Open menu" aria-expanded="false">
       <Menu class="menu-open" size={22} />
       <X class="menu-close hidden" size={22} />
     </button>
   </div>
 
-  <div class="hidden border-t border-slate-200 bg-white lg:hidden" data-mobile-menu>
-    <nav class="container-page grid gap-1 py-4 text-sm font-semibold text-slate-700" aria-label="Mobile navigation">
-      <a class="rounded-lg px-3 py-3 hover:bg-cyan-50" href="/">Home</a>
-      <a class="rounded-lg px-3 py-3 hover:bg-cyan-50" href="/about">About</a>
-      <div class="rounded-lg px-3 py-3" data-mobile-services>
-        <button class="flex w-full items-center justify-between text-left" type="button" aria-expanded="false" aria-controls="mobile-services-panel" data-accordion-trigger>
-          Services <ChevronDown size={18} class="transition" data-accordion-icon />
+  <div class="mobile-menu-shell max-h-0 overflow-y-auto border-t border-slate-200 bg-white/95 opacity-0 shadow-2xl shadow-slate-950/10 backdrop-blur-xl transition-all duration-300 ease-out lg:hidden" data-mobile-menu aria-hidden="true">
+    <nav class="container-page grid gap-2 py-4 text-sm font-semibold text-slate-700 sm:py-5" aria-label="Mobile navigation">
+      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-[#073b5d]" href="/">Home</a>
+      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-[#073b5d]" href="/about">About</a>
+      <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm" data-mobile-services>
+        <button class="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-[#10202c] transition hover:bg-cyan-50" type="button" aria-expanded="false" aria-controls="mobile-services-panel" data-accordion-trigger>
+          <span>Services</span>
+          <span class="grid size-8 place-items-center rounded-full bg-slate-100 text-[#073b5d]">
+            <ChevronDown size={18} class="transition duration-300" data-accordion-icon />
+          </span>
         </button>
-        <div id="mobile-services-panel" class="grid max-h-0 gap-3 overflow-hidden transition-all duration-300" data-accordion-panel>
-          <a class="mt-3 rounded-lg bg-slate-50 px-3 py-3 text-slate-700" href="/services">All Services</a>
+        <div id="mobile-services-panel" class="grid max-h-0 gap-3 overflow-hidden px-3 transition-all duration-300 ease-out" data-accordion-panel>
+          <a class="mt-3 rounded-lg bg-[#073b5d] px-4 py-3 text-center font-semibold text-white shadow-sm transition hover:bg-[#0a527f]" href="/services">All Services</a>
           {serviceNavigation.map((service, index) => {
             const Icon = service.icon;
             return (
-              <div class="rounded-lg bg-slate-50 p-3">
-                <button class="flex w-full items-center justify-between gap-3 text-left" type="button" aria-expanded="false" aria-controls={`mobile-service-${index}`} data-nested-trigger>
-                  <span class="flex items-center gap-3"><Icon size={18} class="text-[#073b5d]" /> {service.title}</span>
-                  <ChevronDown size={17} class="transition" data-nested-icon />
+              <div class="rounded-lg border border-slate-200 bg-slate-50">
+                <button class="flex w-full items-center justify-between gap-3 px-3 py-3 text-left transition hover:bg-white" type="button" aria-expanded="false" aria-controls={`mobile-service-${index}`} data-nested-trigger>
+                  <span class="flex min-w-0 items-center gap-3">
+                    <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-[#073b5d] shadow-sm"><Icon size={18} /></span>
+                    <span class="truncate text-[15px] font-semibold text-[#10202c]">{service.title}</span>
+                  </span>
+                  <ChevronDown size={17} class="shrink-0 text-[#073b5d] transition duration-300" data-nested-icon />
                 </button>
-                <div id={`mobile-service-${index}`} class="grid max-h-0 gap-1 overflow-hidden transition-all duration-300" data-nested-panel>
-                  <a class="mt-3 rounded-md bg-white px-3 py-2 text-slate-700" href={`/services/${service.slug}`}>{service.title} Overview</a>
-                  {service.subServices.map((subService) => <a class="rounded-md px-3 py-2 text-slate-600 hover:bg-white" href={`/services/${subService.slug}`}>{subService.title}</a>)}
+                <div id={`mobile-service-${index}`} class="grid max-h-0 gap-1 overflow-hidden px-3 transition-all duration-300 ease-out" data-nested-panel>
+                  <a class="mt-1 rounded-md bg-white px-3 py-2.5 text-[14px] font-semibold text-[#073b5d] shadow-sm" href={`/services/${service.slug}`}>{service.title} Overview</a>
+                  {service.subServices.map((subService) => <a class="rounded-md px-3 py-2.5 text-[14px] font-medium leading-5 text-slate-600 transition hover:bg-white hover:text-[#073b5d]" href={`/services/${subService.slug}`}>{subService.title}</a>)}
                 </div>
               </div>
             );
           })}
+          <a class="mb-3 rounded-lg border border-cyan-100 bg-cyan-50 px-4 py-3 text-center font-semibold text-[#073b5d] transition hover:bg-cyan-100" href="/contact">Get Free Quote</a>
         </div>
       </div>
-      <a class="rounded-lg px-3 py-3 hover:bg-cyan-50" href="/projects">Projects</a>
-      <a class="rounded-lg px-3 py-3 hover:bg-cyan-50" href="/blog">Blog</a>
-      <a class="rounded-lg px-3 py-3 hover:bg-cyan-50" href="/faq">FAQ</a>
-      <a class="rounded-lg px-3 py-3 hover:bg-cyan-50" href="/contact">Contact</a>
-      <a class="mt-2 rounded-full bg-[#073b5d] px-5 py-3 text-center text-white" href="/contact">Get Free Quote</a>
+      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-[#073b5d]" href="/projects">Projects</a>
+      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-[#073b5d]" href="/blog">Blog</a>
+      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-[#073b5d]" href="/faq">FAQ</a>
+      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-[#073b5d]" href="/contact">Contact</a>
+      <div class="mt-2 grid grid-cols-2 gap-3">
+        <a class="rounded-full border border-slate-200 px-4 py-3 text-center text-[#073b5d] transition hover:bg-cyan-50" href={`tel:${company.phone.replace(/\s/g, '')}`}>Call</a>
+        <a class="rounded-full bg-[#073b5d] px-4 py-3 text-center text-white shadow-sm transition hover:bg-[#0a527f]" href="/contact">Quote</a>
+      </div>
     </nav>
   </div>
 </header>
@@ -114,12 +124,20 @@ import { company, serviceNavigation } from '../data/site.js';
   const openIcon = document.querySelector('.menu-open');
   const closeIcon = document.querySelector('.menu-close');
 
+  const setMenuHeight = () => {
+    if (!menu || button?.getAttribute('aria-expanded') !== 'true') return;
+    menu.style.maxHeight = `${Math.min(menu.scrollHeight, window.innerHeight - 80)}px`;
+  };
+
   button?.addEventListener('click', () => {
-    const isOpen = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!isOpen));
-    menu?.classList.toggle('hidden', isOpen);
-    openIcon?.classList.toggle('hidden', !isOpen);
-    closeIcon?.classList.toggle('hidden', isOpen);
+    const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(shouldOpen));
+    menu?.setAttribute('aria-hidden', String(!shouldOpen));
+    menu?.classList.toggle('opacity-0', !shouldOpen);
+    menu?.classList.toggle('opacity-100', shouldOpen);
+    if (menu) menu.style.maxHeight = shouldOpen ? `${Math.min(menu.scrollHeight, window.innerHeight - 80)}px` : '0px';
+    openIcon?.classList.toggle('hidden', shouldOpen);
+    closeIcon?.classList.toggle('hidden', !shouldOpen);
   });
 
   const bindAccordion = (trigger, panel, icon, onToggle) => {
@@ -128,7 +146,10 @@ import { company, serviceNavigation } from '../data/site.js';
       trigger.setAttribute('aria-expanded', String(!isOpen));
       if (panel) panel.style.maxHeight = isOpen ? '0px' : `${panel.scrollHeight}px`;
       icon?.classList.toggle('rotate-180', !isOpen);
-      onToggle?.();
+      requestAnimationFrame(() => {
+        onToggle?.();
+        setMenuHeight();
+      });
     });
   };
 
@@ -148,8 +169,23 @@ import { company, serviceNavigation } from '../data/site.js';
       if (parentTrigger?.getAttribute('aria-expanded') === 'true' && parentPanel) {
         requestAnimationFrame(() => {
           parentPanel.style.maxHeight = `${parentPanel.scrollHeight}px`;
+          setMenuHeight();
         });
       }
     });
   });
+
+  document.querySelectorAll('[data-mobile-menu] a').forEach((link) => {
+    link.addEventListener('click', () => {
+      button?.setAttribute('aria-expanded', 'false');
+      menu?.setAttribute('aria-hidden', 'true');
+      menu?.classList.add('opacity-0');
+      menu?.classList.remove('opacity-100');
+      if (menu) menu.style.maxHeight = '0px';
+      openIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+    });
+  });
+
+  window.addEventListener('resize', setMenuHeight);
 </script>

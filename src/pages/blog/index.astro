@@ -1,17 +1,104 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ArrowUpRight, CalendarDays, Clock3, Sparkles, Tag } from '@lucide/astro';
 import { blogPosts } from '../../data/site.js';
+
+const enrichedPosts = blogPosts.map((post, index) => ({
+  ...post,
+  category: ['Maintenance', 'Equipment', 'Renovation'][index] || 'Pool Care',
+  readTime: ['5 min read', '4 min read', '6 min read'][index] || '5 min read',
+  tags: [
+    ['Water testing', 'Cleaning', 'Singapore weather'],
+    ['Pool pump', 'Diagnostics', 'Filtration'],
+    ['Tiling', 'Lighting', 'Property appeal'],
+  ][index] || ['Pool care', 'Planning', 'Maintenance'],
+}));
+
+const featuredPost = enrichedPosts[0];
+const articlePosts = enrichedPosts.slice(1);
 ---
 <BaseLayout title="Blog" description="Swimming pool care, repair, maintenance, and renovation advice for Singapore property owners and facility teams.">
-  <section class="water-sheen py-20">
-    <div class="container-page max-w-4xl">
-      <p class="mb-4 text-sm font-semibold uppercase text-[#12a878]">Blog</p>
-      <h1 class="text-5xl font-semibold leading-tight text-[#10202c] md:text-6xl">Pool care insights for Singapore properties.</h1>
+  <section class="water-sheen py-16 sm:py-20">
+    <div class="container-page grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+      <div class="max-w-4xl fade-up">
+        <p class="mb-4 text-sm font-semibold uppercase text-[#12a878]">Blog</p>
+        <h1 class="text-4xl font-semibold leading-tight text-[#10202c] sm:text-5xl md:text-6xl">Pool care insights for Singapore properties.</h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Clear guidance for owners, MCST teams, hotel operators, and facility managers making better decisions about pool care and upgrades.</p>
+      </div>
+      <div class="rounded-lg border border-white/70 bg-white/80 p-5 shadow-xl shadow-cyan-950/10 backdrop-blur fade-up">
+        <p class="mb-4 inline-flex items-center gap-2 text-sm font-semibold uppercase text-[#12a878]"><Sparkles size={16} /> Editorial Topics</p>
+        <div class="flex flex-wrap gap-2">
+          {enrichedPosts.flatMap((post) => post.tags).slice(0, 9).map((tag) => <span class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-600">{tag}</span>)}
+        </div>
+      </div>
     </div>
   </section>
-  <section class="py-20">
-    <div class="container-page grid gap-5 md:grid-cols-3">
-      {blogPosts.map((post) => <a class="group overflow-hidden rounded-lg border border-slate-200 bg-white" href={`/blog/${post.slug}`}><img class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105" src={post.image} alt={post.title} loading="lazy" /><div class="p-6"><p class="text-sm text-slate-500">{post.date}</p><h2 class="mt-2 text-xl font-semibold">{post.title}</h2><p class="mt-3 leading-7 text-slate-600">{post.excerpt}</p></div></a>)}
+
+  <section class="py-16 sm:py-20">
+    <div class="container-page">
+      <a class="group grid overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xl shadow-slate-950/10 transition hover:-translate-y-1 hover:border-cyan-200 lg:grid-cols-[1.05fr_0.95fr]" href={`/blog/${featuredPost.slug}`}>
+        <div class="relative min-h-[340px] overflow-hidden">
+          <img class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" src={featuredPost.image} alt={featuredPost.title} loading="eager" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#10202c]/70 via-transparent to-transparent"></div>
+          <span class="absolute left-5 top-5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#073b5d] shadow-sm">Featured</span>
+        </div>
+        <div class="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+          <div class="flex flex-wrap gap-3 text-sm font-semibold text-slate-500">
+            <span class="inline-flex items-center gap-2"><Tag size={16} class="text-[#12a878]" /> {featuredPost.category}</span>
+            <span class="inline-flex items-center gap-2"><CalendarDays size={16} class="text-[#12a878]" /> {featuredPost.date}</span>
+            <span class="inline-flex items-center gap-2"><Clock3 size={16} class="text-[#12a878]" /> {featuredPost.readTime}</span>
+          </div>
+          <h2 class="mt-5 text-3xl font-semibold leading-tight text-[#10202c] sm:text-4xl">{featuredPost.title}</h2>
+          <p class="mt-5 text-lg leading-8 text-slate-600">{featuredPost.excerpt}</p>
+          <div class="mt-7 flex flex-wrap gap-2">
+            {featuredPost.tags.map((tag) => <span class="rounded-full bg-cyan-50 px-3 py-1.5 text-sm font-semibold text-[#073b5d]">{tag}</span>)}
+          </div>
+          <span class="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[#073b5d] px-5 py-3 text-sm font-semibold text-white transition group-hover:bg-[#0a527f]">
+            Read insight <ArrowUpRight size={17} />
+          </span>
+        </div>
+      </a>
+
+      <div class="mt-14 grid gap-10 lg:grid-cols-[260px_1fr]">
+        <aside class="lg:sticky lg:top-28 lg:self-start">
+          <div class="rounded-lg border border-slate-200 bg-slate-50 p-5">
+            <p class="text-sm font-semibold uppercase text-[#12a878]">Categories</p>
+            <div class="mt-4 grid gap-2">
+              {enrichedPosts.map((post) => <a class="flex items-center justify-between rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-cyan-50 hover:text-[#073b5d]" href={`/blog/${post.slug}`}><span>{post.category}</span><ArrowUpRight size={15} /></a>)}
+            </div>
+          </div>
+        </aside>
+
+        <div>
+          <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p class="text-sm font-semibold uppercase text-[#12a878]">Latest Articles</p>
+              <h2 class="mt-2 text-3xl font-semibold text-[#10202c]">Practical pool knowledge, neatly organized.</h2>
+            </div>
+          </div>
+          <div class="grid gap-5">
+            {articlePosts.map((post) => (
+              <a class="group grid overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-cyan-200 hover:shadow-xl hover:shadow-cyan-950/10 sm:grid-cols-[240px_1fr]" href={`/blog/${post.slug}`}>
+                <div class="relative min-h-[220px] overflow-hidden sm:min-h-full">
+                  <img class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" src={post.image} alt={post.title} loading="lazy" />
+                </div>
+                <div class="p-6">
+                  <div class="flex flex-wrap gap-3 text-sm font-semibold text-slate-500">
+                    <span class="inline-flex items-center gap-2"><Tag size={15} class="text-[#12a878]" /> {post.category}</span>
+                    <span class="inline-flex items-center gap-2"><Clock3 size={15} class="text-[#12a878]" /> {post.readTime}</span>
+                  </div>
+                  <h3 class="mt-3 text-2xl font-semibold leading-tight text-[#10202c]">{post.title}</h3>
+                  <p class="mt-3 leading-7 text-slate-600">{post.excerpt}</p>
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    {post.tags.map((tag) => <span class="rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-600">{tag}</span>)}
+                  </div>
+                  <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#073b5d] transition group-hover:text-[#12a878]">Continue reading <ArrowUpRight size={16} /></span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
