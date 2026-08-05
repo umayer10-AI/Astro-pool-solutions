@@ -1,5 +1,5 @@
 ---
-import { ChevronDown, Menu, MessageCircle, Phone, X } from '@lucide/astro';
+import { ChevronDown, Menu, Phone, X } from '@lucide/astro';
 import { company, serviceNavigation } from '../data/site.js';
 ---
 <header class="sticky top-0 z-50 border-b border-white/20 bg-white/90 backdrop-blur-xl">
@@ -59,9 +59,6 @@ import { company, serviceNavigation } from '../data/site.js';
     <div class="hidden items-center gap-3 lg:flex">
       <a class="grid size-11 place-items-center rounded-full border border-slate-200 text-[#073b5d] transition hover:bg-cyan-50" href={`tel:${company.phone.replace(/\s/g, '')}`} aria-label={`Call ${company.name}`}>
         <Phone size={19} />
-      </a>
-      <a class="grid size-11 place-items-center rounded-full border border-slate-200 text-[#12a878] transition hover:bg-emerald-50" href={`https://wa.me/${company.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${company.name}`}>
-        <MessageCircle size={19} />
       </a>
       <a class="rounded-full bg-[#073b5d] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#0a527f]" href="/contact">Get Free Quote</a>
     </div>
