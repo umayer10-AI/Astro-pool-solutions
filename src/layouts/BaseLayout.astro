@@ -61,5 +61,111 @@ const schemas = [
     </main>
     <Footer />
     <WhatsAppWidget />
+    <script>
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canReveal = 'IntersectionObserver' in window && !prefersReducedMotion;
+
+      const smoothScrollToHash = (hash) => {
+        const target = hash ? document.querySelector(hash) : null;
+        if (!target) return false;
+        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        return true;
+      };
+
+      document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach((anchor) => {
+        anchor.addEventListener('click', (event) => {
+          const hash = anchor.getAttribute('href');
+          if (!hash || !smoothScrollToHash(hash)) return;
+          event.preventDefault();
+          history.pushState(null, '', hash);
+        });
+      });
+
+      if (window.location.hash) {
+        window.addEventListener('load', () => smoothScrollToHash(window.location.hash), { once: true });
+      }
+
+      const firstSection = document.querySelector('main > section');
+      const revealTargets = [
+        ...document.querySelectorAll('main > section:not(:first-child)'),
+        ...document.querySelectorAll('main article, main .rounded-lg.border, main .grid > a, main .grid > div'),
+      ];
+
+      const uniqueRevealTargets = [...new Set(revealTargets)]
+        .filter((element) => element !== firstSection && !element.closest('[data-mobile-menu]') && !element.hasAttribute('data-no-reveal'));
+
+      document.querySelectorAll('main .grid').forEach((grid) => {
+        const children = [...grid.children].filter((child) => uniqueRevealTargets.includes(child));
+        if (children.length < 2) return;
+        grid.classList.add('reveal-stagger');
+        children.forEach((child, index) => {
+          child.style.setProperty('--reveal-delay', `${Math.min(index, 8) * 70}ms`);
+        });
+      });
+
+      uniqueRevealTargets.forEach((element) => {
+        if (!element.hasAttribute('data-reveal')) element.setAttribute('data-reveal', 'fade-up');
+      });
+
+      document.querySelectorAll('main img').forEach((image) => {
+        const parentAlreadyReveals = image.closest('article, a.group');
+        if (!parentAlreadyReveals && !image.hasAttribute('data-reveal')) image.setAttribute('data-reveal', 'image');
+      });
+
+      const numberTargets = [...document.querySelectorAll('.number')]
+        .filter((element) => /\d/.test(element.textContent || ''));
+
+      const animateNumber = (element) => {
+        if (element.dataset.counted === 'true') return;
+        element.dataset.counted = 'true';
+
+        const original = element.textContent?.trim() || '';
+        const match = original.match(/^([^0-9]*)([0-9,]+)(.*)$/);
+        if (!match) return;
+
+        const [, prefix, numeric, suffix] = match;
+        const target = Number(numeric.replace(/,/g, ''));
+        const duration = 1100;
+        const start = performance.now();
+
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = Math.round(target * eased).toLocaleString();
+          element.textContent = `${prefix}${value}${suffix}`;
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+      };
+
+      if (canReveal) {
+        document.documentElement.classList.add('js-reveal-ready');
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+
+        document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element));
+
+        const numberObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            animateNumber(entry.target);
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.35 });
+
+        numberTargets.forEach((element) => numberObserver.observe(element));
+      } else {
+        numberTargets.forEach((element) => {
+          element.dataset.counted = 'true';
+        });
+      }
+    </script>
   </body>
 </html>
