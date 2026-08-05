@@ -1,0 +1,61 @@
+---
+import { company, contactItems, serviceAreas, serviceCategories, trustBadges } from '../data/site.js';
+---
+<footer class="bg-[#071a27] text-white">
+  <div class="container-page grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_1fr]">
+    <div>
+      <a href="/" class="flex items-center gap-3">
+        <span class="grid size-11 place-items-center rounded-lg bg-white font-semibold text-[#073b5d]">AT</span>
+        <span>
+          <span class="block text-lg font-semibold leading-5">Aqua Pool</span>
+          <span class="block text-xs font-medium uppercase text-cyan-200">Pools Singapore</span>
+        </span>
+      </a>
+      <p class="mt-5 max-w-md leading-7 text-slate-300">Premium swimming pool construction, repair, equipment, maintenance, wellness, water feature, and pond services across Singapore.</p>
+      <div class="mt-6 grid gap-3">
+        {contactItems.map((item) => {
+          const Icon = item.icon;
+          return <a class="flex items-center gap-3 text-slate-300 hover:text-white" href={item.href}><Icon size={18} /> {item.label}</a>;
+        })}
+      </div>
+    </div>
+    <div>
+      <h2 class="text-base font-semibold">Services</h2>
+      <div class="mt-5 grid gap-3 text-slate-300">
+        {serviceCategories.map((service) => <a class="hover:text-white" href={`/services/${service.slug}`}>{service.title}</a>)}
+      </div>
+    </div>
+    <div>
+      <h2 class="text-base font-semibold">Company</h2>
+      <div class="mt-5 grid gap-3 text-slate-300">
+        <a class="hover:text-white" href="/about">About</a>
+        <a class="hover:text-white" href="/projects">Projects</a>
+        <a class="hover:text-white" href="/blog">Blog</a>
+        <a class="hover:text-white" href="/faq">FAQ</a>
+        <a class="hover:text-white" href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-8">
+    <div class="container-page grid gap-6 lg:grid-cols-2">
+      <div>
+        <h2 class="text-base font-semibold">Singapore Trust Signals</h2>
+        <div class="mt-4 grid gap-2 text-sm text-slate-300">
+          {trustBadges.slice(0, 4).map((badge) => <p>{badge.title}</p>)}
+        </div>
+      </div>
+      <div>
+        <h2 class="text-base font-semibold">Service Areas</h2>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {serviceAreas.map((area) => <span class="rounded-full bg-white/10 px-3 py-1 text-sm text-slate-200">{area}</span>)}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-5">
+    <div class="container-page flex flex-wrap items-center justify-between gap-3 text-sm text-slate-400">
+      <p>Copyright 2026 {company.name}. All rights reserved.</p>
+      <p>Built for fast quotes, clean water, and dependable service.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,13 @@
+---
+const { items } = Astro.props;
+---
+<nav aria-label="Breadcrumb" class="container-page pt-8 text-sm text-slate-500">
+  <ol class="flex flex-wrap items-center gap-2">
+    {items.map((item, index) => (
+      <li class="flex items-center gap-2">
+        {index > 0 && <span>/</span>}
+        <a class:list={['hover:text-[#073b5d]', index === items.length - 1 && 'font-medium text-[#073b5d]']} href={item.href}>{item.name}</a>
+      </li>
+    ))}
+  </ol>
+</nav>

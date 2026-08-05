@@ -1,0 +1,31 @@
+export default {
+  name: 'service',
+  title: 'Service',
+  type: 'document',
+  fields: [
+    { name: 'title', title: 'Title', type: 'string', validation: (Rule) => Rule.required() },
+    { name: 'slug', title: 'Slug', type: 'slug', options: { source: 'title' }, validation: (Rule) => Rule.required() },
+    { name: 'category', title: 'Category', type: 'reference', to: [{ type: 'serviceCategory' }] },
+    { name: 'summary', title: 'Summary', type: 'text', rows: 3 },
+    { name: 'parentService', title: 'Parent service', type: 'reference', to: [{ type: 'service' }] },
+    { name: 'isSubService', title: 'Is sub-service', type: 'boolean', initialValue: false },
+    { name: 'overview', title: 'Overview', type: 'array', of: [{ type: 'block' }] },
+    { name: 'benefits', title: 'Benefits', type: 'array', of: [{ type: 'string' }] },
+    { name: 'process', title: 'Process', type: 'array', of: [{ type: 'string' }] },
+    { name: 'singaporeTrustNotes', title: 'Singapore trust notes', type: 'array', of: [{ type: 'string' }] },
+    { name: 'serviceAreas', title: 'Service areas', type: 'array', of: [{ type: 'string' }] },
+    {
+      name: 'estimateRange',
+      title: 'Estimator range',
+      type: 'object',
+      fields: [
+        { name: 'low', title: 'Low SGD', type: 'number' },
+        { name: 'high', title: 'High SGD', type: 'number' },
+      ],
+    },
+    { name: 'gallery', title: 'Gallery', type: 'array', of: [{ type: 'image', options: { hotspot: true } }] },
+    { name: 'faqs', title: 'FAQs', type: 'array', of: [{ type: 'reference', to: [{ type: 'faq' }] }] },
+    { name: 'relatedServices', title: 'Related services', type: 'array', of: [{ type: 'reference', to: [{ type: 'service' }] }] },
+    { name: 'seo', title: 'SEO', type: 'seo' },
+  ],
+};

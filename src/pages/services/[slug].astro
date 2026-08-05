@@ -1,0 +1,99 @@
+---
+import { CheckCircle2 } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CTA from '../../components/CTA.astro';
+import FAQList from '../../components/FAQList.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { faqs, flatServices, serviceCategories } from '../../data/site.js';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../lib/seo.js';
+
+export function getStaticPaths() {
+  return flatServices.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const category = serviceCategories.find((item) => item.title === service.category);
+const related = flatServices.filter((item) => item.slug !== service.slug && item.category === service.category).slice(0, 4);
+const pageFaqs = service.serviceFaqs?.length ? service.serviceFaqs : faqs.slice(0, 3);
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services' },
+  ...(service.parentSlug ? [{ name: service.category, href: `/services/${service.parentSlug}` }] : []),
+  { name: service.title, href: `/services/${service.slug}` },
+];
+---
+<BaseLayout title={`${service.title} Singapore`} description={`${service.title} in Singapore by Aqua Pool Solutions. Premium diagnostics, workmanship, transparent reporting, and fast quote support for residential, MCST, and commercial properties.`} image={service.image} schema={[serviceSchema(service), breadcrumbSchema(breadcrumbs), faqSchema(pageFaqs)]}>
+  <Breadcrumbs items={breadcrumbs} />
+  <section class="py-14">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <div>
+        <p class="mb-4 text-sm font-semibold uppercase text-[#12a878]">{service.category}</p>
+        <h1 class="text-5xl font-semibold leading-tight text-[#10202c] md:text-6xl">{service.title} Singapore</h1>
+        <p class="mt-6 text-xl leading-9 text-slate-600">{service.intro || service.description}</p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          {['Singapore-wide', 'MCST-ready', 'WhatsApp quote', 'Clear service report'].map((item) => <span class="rounded-full bg-cyan-50 px-4 py-2 text-sm font-semibold text-[#073b5d]">{item}</span>)}
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="rounded-full bg-[#073b5d] px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5" href="/contact">Get Free Quote</a>
+          <a class="rounded-full border border-emerald-200 bg-emerald-50 px-6 py-3 font-semibold text-[#0f7b5d] transition hover:-translate-y-0.5" href="https://wa.me/6581836772?text=Hi%20Aqua%20Pool%20Solutions%2C%20I%20need%20a%20quote%20for%20pool%20service." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+          {category && <a class="rounded-full border border-slate-300 px-6 py-3 font-semibold text-[#073b5d] transition hover:-translate-y-0.5" href={`/services/${category.slug}`}>View Category</a>}
+        </div>
+      </div>
+      <img class="aspect-[4/3] rounded-lg object-cover shadow-xl shadow-cyan-950/10" src={service.image} alt={`${service.title} in Singapore`} loading="eager" />
+    </div>
+  </section>
+
+  <section class="bg-slate-50 py-20">
+    <div class="container-page grid gap-12 lg:grid-cols-2">
+      <div>
+        <SectionHeader eyebrow="Overview" title={`Premium ${service.title.toLowerCase()} for Singapore properties.`} text={service.description} />
+        <p class="text-lg leading-8 text-slate-600">Coverage includes Sentosa, Bukit Timah, Orchard, East Coast, Marina Bay, and surrounding districts, with site practices suited to private homes, condos, hotels, wellness facilities, and commercial water features.</p>
+      </div>
+      <div class="grid gap-4">
+        {(service.benefits || []).map((item) => <p class="flex gap-3 rounded-lg bg-white p-5 font-semibold text-slate-700"><CheckCircle2 class="shrink-0 text-[#12a878]" size={21} /> {item}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container-page grid gap-6 md:grid-cols-3">
+      {['BizSAFE Level 3 / Star Ready', 'PUB Water Efficiency & Licensed Plumber Coordination', 'HDB / BCA / MCST Compliance'].map((item) => <div class="rounded-lg border border-slate-200 p-6"><h2 class="text-lg font-semibold text-[#10202c]">{item}</h2><p class="mt-3 leading-7 text-slate-600">Relevant compliance references are considered during scope planning for Singapore residential, condo, and commercial sites.</p></div>)}
+    </div>
+  </section>
+
+  <section class="bg-slate-50 py-20">
+    <div class="container-page">
+      <SectionHeader eyebrow="Process" title="How we deliver the work." align="center" />
+      <div class="grid gap-5 md:grid-cols-4">
+        {(service.process || []).map((step, index) => <div class="rounded-lg border border-slate-200 bg-white p-6"><p class="number text-sm font-semibold text-[#15b7d8]">0{index + 1}</p><h2 class="mt-4 text-xl font-semibold">{step}</h2><p class="mt-3 leading-7 text-slate-600">Each step is documented so owners, facility managers, and MCST representatives know what is happening and why.</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#071a27] py-20 text-white">
+    <div class="container-page grid gap-5 md:grid-cols-3">
+      {[service.image, 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80'].map((image, index) => <img class="aspect-[4/3] rounded-lg object-cover" src={image} alt={`${service.title} gallery image ${index + 1}`} loading="lazy" />)}
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+      <SectionHeader eyebrow="FAQ" title={`${service.title} questions.`} />
+      <FAQList faqs={pageFaqs} />
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="bg-slate-50 py-20">
+      <div class="container-page">
+        <SectionHeader eyebrow="Related" title="Related services." />
+        <div class="grid gap-5 md:grid-cols-3">
+          {related.map((item) => <ServiceCard service={item} compact />)}
+        </div>
+      </div>
+    </section>
+  )}
+  <CTA title={`Need ${service.title.toLowerCase()} support?`} />
+</BaseLayout>

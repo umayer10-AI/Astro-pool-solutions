@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FAQList from '../components/FAQList.astro';
+import CTA from '../components/CTA.astro';
+import { faqs } from '../data/site.js';
+import { faqSchema } from '../lib/seo.js';
+---
+<BaseLayout title="Swimming Pool Service FAQ Singapore" description="Answers to common questions about Aqua Pool Solutions pool repair, maintenance, construction, waterproofing, and equipment services in Singapore." schema={[faqSchema(faqs)]}>
+  <section class="water-sheen py-20">
+    <div class="container-page max-w-4xl">
+      <p class="mb-4 text-sm font-semibold uppercase text-[#12a878]">FAQ</p>
+      <h1 class="text-5xl font-semibold leading-tight text-[#10202c] md:text-6xl">Common pool service questions.</h1>
+    </div>
+  </section>
+  <section class="py-20">
+    <div class="container-page max-w-3xl">
+      <FAQList faqs={faqs} />
+    </div>
+  </section>
+  <CTA />
+</BaseLayout>

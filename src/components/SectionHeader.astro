@@ -1,0 +1,9 @@
+---
+const { eyebrow, title, text, align = 'left' } = Astro.props;
+const centered = align === 'center';
+---
+<div class:list={['mb-10', centered && 'mx-auto max-w-3xl text-center']}>
+  {eyebrow && <p class="mb-3 text-sm font-semibold uppercase text-[#12a878]">{eyebrow}</p>}
+  <h2 class="text-3xl font-semibold leading-tight text-[#10202c] md:text-5xl">{title}</h2>
+  {text && <p class="mt-5 text-lg leading-8 text-slate-600">{text}</p>}
+</div>

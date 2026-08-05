@@ -1,0 +1,17 @@
+---
+import { MessageCircle } from '@lucide/astro';
+import { company } from '../data/site.js';
+
+const message = encodeURIComponent(`Hi ${company.name}, I would like a quote for swimming pool service in Singapore.`);
+const href = `https://wa.me/${company.whatsapp.replace(/\D/g, '')}?text=${message}`;
+---
+<a
+  href={href}
+  class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-[#12a878] px-5 py-4 font-semibold text-white shadow-xl shadow-emerald-950/25 transition hover:-translate-y-0.5 hover:bg-[#0f9169]"
+  aria-label={`Chat with ${company.name} on WhatsApp`}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <MessageCircle size={21} />
+  <span class="hidden sm:inline">WhatsApp Quote</span>
+</a>

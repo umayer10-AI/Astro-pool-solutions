@@ -1,0 +1,22 @@
+---
+import { ArrowRight, Phone } from '@lucide/astro';
+import { company } from '../data/site.js';
+const { title = 'Ready for a clearer, safer, more beautiful pool?', text = 'Book a no-pressure consultation with a Singapore pool specialist.' } = Astro.props;
+---
+<section class="dark-band py-16 text-white" style={`--band-image: url('https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1800&q=82')`}>
+  <div class="container-page grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+    <div>
+      <p class="mb-3 text-sm font-semibold uppercase text-cyan-200">Free Consultation</p>
+      <h2 class="max-w-3xl text-3xl font-semibold leading-tight md:text-5xl">{title}</h2>
+      <p class="mt-4 max-w-2xl text-lg leading-8 text-cyan-50/85">{text}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#073b5d] transition hover:-translate-y-0.5 hover:bg-cyan-50" href="/contact">
+        Get Free Quote <ArrowRight size={18} />
+      </a>
+      <a class="inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10" href={`tel:${company.phone.replace(/\s/g, '')}`}>
+        <Phone size={18} /> Call Now
+      </a>
+    </div>
+  </div>
+</section>

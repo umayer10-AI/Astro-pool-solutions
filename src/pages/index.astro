@@ -1,0 +1,169 @@
+---
+import { ArrowRight, CheckCircle2 } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTA from '../components/CTA.astro';
+import Estimator from '../components/Estimator.astro';
+import FAQList from '../components/FAQList.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import {
+  blogPosts,
+  faqs,
+  heroImage,
+  industries,
+  projects,
+  serviceCategories,
+  serviceAreas,
+  stats,
+  testimonials,
+  trustBadges,
+} from '../data/site.js';
+import { faqSchema } from '../lib/seo.js';
+---
+<BaseLayout title="Swimming Pool Contractor Singapore" description="Aqua Pool Solutions is a premium swimming pool contractor in Singapore for pool maintenance, repair, construction, waterproofing, equipment, spas, water features, and ponds." image={heroImage} schema={[faqSchema(faqs)]}>
+  <section class="relative min-h-[calc(100svh-80px)] overflow-hidden bg-[#071a27] text-white">
+    <img src={heroImage} alt="Luxury swimming pool with clear blue water" class="absolute inset-0 h-full w-full object-cover opacity-55" fetchpriority="high" />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#071a27]/95 via-[#073b5d]/72 to-[#071a27]/22"></div>
+    <div class="container-page relative grid min-h-[calc(100svh-80px)] items-center py-20">
+      <div class="max-w-3xl fade-up">
+        <p class="mb-5 text-sm font-semibold uppercase text-cyan-200">Singapore Pool Specialists</p>
+        <h1 class="text-5xl font-semibold leading-[1.02] md:text-7xl">Premium swimming pool services for homes and facilities.</h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-cyan-50/90">Design, construction, repair, equipment, and maintenance delivered with precise workmanship, transparent reporting, and a polished client experience.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#073b5d] transition hover:-translate-y-0.5 hover:bg-cyan-50" href="/contact">Get Free Quote <ArrowRight size={18} /></a>
+          <a class="inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10" href="/services">Explore Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-slate-200 bg-white py-6">
+    <div class="container-page grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {trustBadges.map((badge) => {
+        const Icon = badge.icon;
+        return <div class="flex items-center gap-3 rounded-lg bg-slate-50 p-4"><Icon class="text-[#12a878]" size={20} /><span class="font-semibold text-slate-700">{badge.title}</span></div>;
+      })}
+    </div>
+  </section>
+
+  <section class="water-sheen py-20">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div>
+        <SectionHeader eyebrow="Aqua Pool Solutions" title="A refined pool partner for Singapore properties." text="We combine practical engineering with discreet service standards, supporting everything from private pool upgrades to estate-wide maintenance programs." />
+        <div class="grid gap-3 sm:grid-cols-2">
+          {['BizSAFE Level 3 / Star ready site practices', 'PUB water efficiency and licensed plumber coordination', 'HDB / BCA / MCST compliance planning', 'WhatsApp Business quote response'].map((item) => <p class="flex items-center gap-2 font-semibold text-slate-700"><CheckCircle2 class="text-[#12a878]" size={19} /> {item}</p>)}
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <img class="aspect-[4/5] rounded-lg object-cover" src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=80" alt="Modern pool terrace in Singapore style home" loading="lazy" />
+        <img class="mt-10 aspect-[4/5] rounded-lg object-cover" src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=900&q=80" alt="Premium outdoor pool with clear water" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container-page">
+      <SectionHeader eyebrow="Services" title="Specialist care for every pool system." text="From urgent repair to long-term transformation, each service is structured for clarity, quality, and measurable improvement." align="center" />
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {serviceCategories.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-14">
+    <div class="container-page rounded-lg border border-cyan-100 bg-cyan-50 p-6">
+      <p class="text-sm font-semibold uppercase text-[#12a878]">Singapore Service Areas</p>
+      <h2 class="mt-3 text-2xl font-semibold text-[#10202c]">Pool maintenance, repair, and construction coverage across Singapore districts.</h2>
+      <div class="mt-5 flex flex-wrap gap-2">
+        {serviceAreas.map((area) => <span class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#073b5d]">{area}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <Estimator />
+
+  <section class="bg-slate-50 py-20">
+    <div class="container-page">
+      <SectionHeader eyebrow="Why Choose Us" title="Designed around trust, response, and water quality." align="center" />
+      <div class="grid gap-5 md:grid-cols-3">
+        {['Senior-led assessments with clear recommendations.', 'Maintenance documentation suitable for MCST and facility teams.', 'Elegant finishes, tidy work areas, and accountable scheduling.'].map((item) => <div class="rounded-lg border border-slate-200 bg-white p-7 shadow-sm"><p class="text-lg font-semibold leading-8 text-[#10202c]">{item}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container-page">
+      <SectionHeader eyebrow="Industries" title="Built for residential, hospitality, and wellness environments." />
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {industries.map((item) => <div class="rounded-lg border border-slate-200 p-5 font-semibold text-slate-700">{item}</div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#071a27] py-20 text-white">
+    <div class="container-page">
+      <SectionHeader eyebrow="Projects" title="Recent pool transformations." text="A focused gallery of construction, refurbishment, equipment, and wellness work." />
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {projects.map((project) => (
+          <a href="/projects" class="group overflow-hidden rounded-lg bg-white/10">
+            <div class="aspect-[4/5] overflow-hidden"><img src={project.image} alt={project.title} class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" /></div>
+            <div class="p-5"><p class="text-sm text-cyan-200">{project.category}</p><h3 class="mt-1 font-semibold">{project.title}</h3></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="water-sheen py-20">
+    <div class="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div>
+        <SectionHeader eyebrow="Before & After" title="From tired pool zones to crisp resort finishes." text="We address the practical causes first, then restore the surface, lighting, filtration, and water quality into one coherent result." />
+        <a class="inline-flex items-center gap-2 rounded-full bg-[#073b5d] px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5" href="/projects">View Projects <ArrowRight size={18} /></a>
+      </div>
+      <div class="grid grid-cols-2 gap-3 rounded-lg border border-white bg-white p-3 shadow-xl shadow-cyan-950/10">
+        <img class="aspect-square rounded-lg object-cover grayscale" src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=800&q=80" alt="Pool before renovation" loading="lazy" />
+        <img class="aspect-square rounded-lg object-cover" src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=800&q=80" alt="Pool after renovation" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container-page">
+      <SectionHeader eyebrow="Process" title="A clear path from inspection to handover." align="center" />
+      <div class="grid gap-5 md:grid-cols-4">
+        {['Assess', 'Plan', 'Execute', 'Maintain'].map((step, index) => <div class="rounded-lg border border-slate-200 p-6"><p class="number text-sm font-semibold text-[#15b7d8]">0{index + 1}</p><h3 class="mt-4 text-xl font-semibold">{step}</h3><p class="mt-3 leading-7 text-slate-600">Defined scope, accountable timelines, and tidy delivery at every stage.</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-slate-50 py-20">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <SectionHeader eyebrow="Reviews" title="Trusted by property owners and operators." />
+        <div class="grid grid-cols-2 gap-4">
+          {stats.map(([value, label]) => <div><p class="number text-3xl font-semibold text-[#073b5d]">{value}</p><p class="mt-1 text-sm leading-6 text-slate-600">{label}</p></div>)}
+        </div>
+      </div>
+      <div class="grid gap-4">
+        {testimonials.map((item) => <article class="rounded-lg border border-slate-200 bg-white p-6"><p class="leading-8 text-slate-700">"{item.quote}"</p><p class="mt-4 font-semibold text-[#10202c]">{item.name}</p><p class="text-sm text-slate-500">{item.role}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+      <SectionHeader eyebrow="FAQ" title="Answers before the first call." text="Quick clarity on urgent repairs, maintenance programs, and full pool works." />
+      <FAQList faqs={faqs} />
+    </div>
+  </section>
+
+  <section class="bg-slate-50 py-20">
+    <div class="container-page">
+      <SectionHeader eyebrow="Insights" title="Latest pool care articles." />
+      <div class="grid gap-5 md:grid-cols-3">
+        {blogPosts.map((post) => <a class="group overflow-hidden rounded-lg border border-slate-200 bg-white" href={`/blog/${post.slug}`}><img class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105" src={post.image} alt={post.title} loading="lazy" /><div class="p-6"><p class="text-sm text-slate-500">{post.date}</p><h3 class="mt-2 text-xl font-semibold">{post.title}</h3><p class="mt-3 leading-7 text-slate-600">{post.excerpt}</p></div></a>)}
+      </div>
+    </div>
+  </section>
+  <CTA />
+</BaseLayout>
