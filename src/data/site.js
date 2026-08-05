@@ -19,9 +19,9 @@ import {
 
 export const company = {
   name: 'Aqua Pool Solutions',
-  phone: '+65 8123 4567',
+  phone: '+65 8183 6772',
   whatsapp: '+65 8183 6772',
-  email: 'hello@aquapoolsolutions.com.sg',
+  email: 'aquapoolsolutions.com.sg',
   address: '18 Sin Ming Lane, Singapore 573960',
   description:
     'Premium swimming pool contractor in Singapore for pool maintenance, repair, construction, waterproofing, equipment, spa systems, water features, and pond services.',
