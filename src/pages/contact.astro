@@ -7,13 +7,13 @@ import { contactItems } from '../data/site.js';
   <section class="water-sheen py-20">
     <div class="container-page grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
       <div>
-        <p class="mb-4 text-sm font-semibold uppercase text-[#12a878]">Contact</p>
-        <h1 class="text-5xl font-semibold leading-tight text-[#10202c] md:text-6xl">Request a free pool consultation.</h1>
+        <p class="mb-4 text-sm font-semibold uppercase text-accent">Contact</p>
+        <h1 class="text-5xl font-semibold leading-tight text-strong md:text-6xl">Request a free pool consultation.</h1>
         <p class="mt-6 text-xl leading-9 text-slate-600">Tell us what you need and our team will respond with the next practical step.</p>
         <div class="mt-8 grid gap-3">
           {contactItems.map((item) => {
             const Icon = item.icon;
-            return <a class="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-4 font-semibold text-slate-700 hover:text-[#073b5d]" href={item.href}><Icon class="text-[#12a878]" size={20} /> {item.label}</a>;
+            return <a class="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-4 font-semibold text-slate-700 hover:text-brand" href={item.href}><Icon class="text-accent" size={20} /> {item.label}</a>;
           })}
         </div>
       </div>

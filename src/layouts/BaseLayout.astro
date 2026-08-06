@@ -23,10 +23,39 @@ const schemas = [
 ];
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light" data-theme-choice="system">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      (() => {
+        const storageKey = 'aqua-theme';
+        const validThemes = ['light', 'dark', 'system'];
+        const root = document.documentElement;
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+        const readChoice = () => {
+          try {
+            const stored = localStorage.getItem(storageKey);
+            return validThemes.includes(stored) ? stored : 'system';
+          } catch {
+            return 'system';
+          }
+        };
+
+        const applyTheme = (choice) => {
+          const resolved = choice === 'system' ? (media.matches ? 'dark' : 'light') : choice;
+          root.dataset.theme = resolved;
+          root.dataset.themeChoice = choice;
+          root.style.colorScheme = resolved;
+          const themeColor = resolved === 'dark' ? '#07131d' : '#073b5d';
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor);
+          window.__aquaTheme = { choice, resolved };
+        };
+
+        applyTheme(readChoice());
+      })();
+    </script>
     <title>{pageTitle(title)}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
@@ -62,6 +91,63 @@ const schemas = [
     <Footer />
     <WhatsAppWidget />
     <script>
+      (() => {
+        const storageKey = 'aqua-theme';
+        const validThemes = ['light', 'dark', 'system'];
+        const root = document.documentElement;
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+        const buttons = [...document.querySelectorAll('[data-theme-option]')];
+
+        const readChoice = () => {
+          try {
+            const stored = localStorage.getItem(storageKey);
+            return validThemes.includes(stored) ? stored : 'system';
+          } catch {
+            return 'system';
+          }
+        };
+
+        const writeChoice = (choice) => {
+          try {
+            if (choice === 'system') localStorage.removeItem(storageKey);
+            else localStorage.setItem(storageKey, choice);
+          } catch {}
+        };
+
+        const applyTheme = (choice, animate = false) => {
+          const resolved = choice === 'system' ? (media.matches ? 'dark' : 'light') : choice;
+          root.dataset.theme = resolved;
+          root.dataset.themeChoice = choice;
+          root.style.colorScheme = resolved;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#07131d' : '#073b5d');
+          buttons.forEach((button) => {
+            const active = button.dataset.themeOption === choice;
+            button.setAttribute('aria-pressed', String(active));
+            button.classList.toggle('is-active', active);
+          });
+          if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            root.classList.add('theme-switching');
+            window.setTimeout(() => root.classList.remove('theme-switching'), 380);
+          }
+          window.__aquaTheme = { choice, resolved };
+        };
+
+        buttons.forEach((button) => {
+          button.addEventListener('click', () => {
+            const choice = button.dataset.themeOption;
+            if (!validThemes.includes(choice)) return;
+            writeChoice(choice);
+            applyTheme(choice, true);
+          });
+        });
+
+        media.addEventListener('change', () => {
+          if (readChoice() === 'system') applyTheme('system', true);
+        });
+
+        applyTheme(readChoice());
+        window.requestAnimationFrame(() => root.classList.add('theme-ready'));
+      })();
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const canReveal = 'IntersectionObserver' in window && !prefersReducedMotion;
 

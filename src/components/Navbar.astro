@@ -1,28 +1,28 @@
 ---
-import { ChevronDown, Menu, Phone, X } from '@lucide/astro';
+import { ChevronDown, Menu, Monitor, Moon, Phone, Sun, X } from '@lucide/astro';
 import { company, serviceNavigation } from '../data/site.js';
 ---
 <header class="sticky top-0 z-50 border-b border-white/20 bg-white/90 backdrop-blur-xl">
   <div class="container-page flex h-20 items-center justify-between gap-4 sm:gap-6">
     <a href="/" class="flex items-center gap-3" aria-label={`${company.name} home`}>
-      <span class="grid size-11 place-items-center rounded-lg bg-[#073b5d] font-semibold text-white">AT</span>
+      <span class="grid size-11 place-items-center rounded-lg bg-brand font-semibold text-white">AT</span>
       <span>
-        <span class="block text-lg font-semibold leading-5 text-[#10202c]">Aqua Pool</span>
-        <span class="block text-xs font-medium uppercase text-[#15b7d8]">Pools Singapore</span>
+        <span class="block text-lg font-semibold leading-5 text-strong">Aqua Pool</span>
+        <span class="block text-xs font-medium uppercase text-aqua">Pools Singapore</span>
       </span>
     </a>
 
     <nav class="hidden items-center gap-7 text-sm font-semibold text-slate-700 lg:flex" aria-label="Primary navigation">
-      <a class="hover:text-[#073b5d]" href="/">Home</a>
-      <a class="hover:text-[#073b5d]" href="/about">About</a>
+      <a class="hover:text-brand" href="/">Home</a>
+      <a class="hover:text-brand" href="/about">About</a>
       <div class="group relative py-7">
-        <button class="inline-flex items-center gap-1 hover:text-[#073b5d]" aria-haspopup="true" aria-expanded="false">
+        <button class="inline-flex items-center gap-1 hover:text-brand" aria-haspopup="true" aria-expanded="false">
           Services <ChevronDown size={16} class="transition group-hover:rotate-180" />
         </button>
         <div class="invisible absolute left-1/2 top-[72px] max-h-[calc(100vh-110px)] w-[calc(100vw-32px)] max-w-[1080px] -translate-x-1/2 translate-y-2 overflow-y-auto rounded-lg border border-slate-200 bg-white p-5 opacity-0 shadow-2xl shadow-slate-950/15 transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
           <div class="mb-4 flex items-center justify-between gap-4 border-b border-slate-200 pb-4">
-            <a class="text-base font-semibold text-[#073b5d] hover:text-[#12a878]" href="/services">All Services</a>
-            <a class="rounded-full bg-[#073b5d] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0a527f]" href="/contact">Get Free Quote</a>
+            <a class="text-base font-semibold text-brand hover:text-accent" href="/services">All Services</a>
+            <a class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-strong" href="/contact">Get Free Quote</a>
           </div>
           <div class="grid grid-cols-3 gap-4">
             {serviceNavigation.map((service) => {
@@ -30,14 +30,14 @@ import { company, serviceNavigation } from '../data/site.js';
               return (
                 <div class="rounded-lg border border-slate-100 p-4 transition hover:border-cyan-200 hover:bg-cyan-50">
                   <div class="mb-3 flex items-center gap-3">
-                    <span class="grid size-9 place-items-center rounded-lg bg-[#073b5d] text-white"><Icon size={18} /></span>
-                    <a class="font-semibold text-[#10202c] hover:text-[#073b5d]" href={`/services/${service.slug}`}>{service.title}</a>
+                    <span class="grid size-9 place-items-center rounded-lg bg-brand text-white"><Icon size={18} /></span>
+                    <a class="font-semibold text-strong hover:text-brand" href={`/services/${service.slug}`}>{service.title}</a>
                   </div>
                   <p class="mb-3 text-sm leading-6 text-slate-600">{service.description}</p>
                   <div class="grid gap-1">
                     {service.subServices.map((subService) => (
                       <a
-                        class="rounded-md px-2 py-1.5 text-sm font-medium text-slate-600 hover:bg-white hover:text-[#073b5d]"
+                        class="rounded-md px-2 py-1.5 text-sm font-medium text-slate-600 hover:bg-white hover:text-brand"
                         href={`/services/${subService.slug}`}
                       >
                         {subService.title}
@@ -50,20 +50,25 @@ import { company, serviceNavigation } from '../data/site.js';
           </div>
         </div>
       </div>
-      <a class="hover:text-[#073b5d]" href="/projects">Projects</a>
-      <a class="hover:text-[#073b5d]" href="/blog">Blog</a>
-      <a class="hover:text-[#073b5d]" href="/faq">FAQ</a>
-      <a class="hover:text-[#073b5d]" href="/contact">Contact</a>
+      <a class="hover:text-brand" href="/projects">Projects</a>
+      <a class="hover:text-brand" href="/blog">Blog</a>
+      <a class="hover:text-brand" href="/faq">FAQ</a>
+      <a class="hover:text-brand" href="/contact">Contact</a>
     </nav>
 
     <div class="hidden items-center gap-3 lg:flex">
-      <a class="grid size-11 place-items-center rounded-full border border-slate-200 text-[#073b5d] transition hover:bg-cyan-50" href={`tel:${company.phone.replace(/\s/g, '')}`} aria-label={`Call ${company.name}`}>
+      <div class="theme-toggle hidden rounded-full border border-slate-200 bg-white/90 p-1 shadow-sm backdrop-blur lg:flex" role="group" aria-label="Theme preference">
+        <button class="theme-toggle__button" type="button" data-theme-option="light" aria-label="Use light mode" aria-pressed="false"><Sun size={17} /></button>
+        <button class="theme-toggle__button" type="button" data-theme-option="dark" aria-label="Use dark mode" aria-pressed="false"><Moon size={17} /></button>
+        <button class="theme-toggle__button" type="button" data-theme-option="system" aria-label="Use system theme" aria-pressed="true"><Monitor size={17} /></button>
+      </div>
+      <a class="grid size-11 place-items-center rounded-full border border-slate-200 text-brand transition hover:bg-cyan-50" href={`tel:${company.phone.replace(/\s/g, '')}`} aria-label={`Call ${company.name}`}>
         <Phone size={19} />
       </a>
-      <a class="rounded-full bg-[#073b5d] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#0a527f]" href="/contact">Get Free Quote</a>
+      <a class="rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-strong" href="/contact">Get Free Quote</a>
     </div>
 
-    <button class="relative grid size-11 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-[#073b5d] shadow-sm transition hover:bg-cyan-50 lg:hidden" data-menu-button aria-label="Open menu" aria-expanded="false">
+    <button class="relative grid size-11 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-brand shadow-sm transition hover:bg-cyan-50 lg:hidden" data-menu-button aria-label="Open menu" aria-expanded="false">
       <Menu class="menu-open" size={22} />
       <X class="menu-close hidden" size={22} />
     </button>
@@ -71,45 +76,50 @@ import { company, serviceNavigation } from '../data/site.js';
 
   <div class="mobile-menu-shell max-h-0 overflow-y-auto border-t border-slate-200 bg-white/95 opacity-0 shadow-2xl shadow-slate-950/10 backdrop-blur-xl transition-all duration-300 ease-out lg:hidden" data-mobile-menu aria-hidden="true">
     <nav class="container-page grid gap-2 py-4 text-sm font-semibold text-slate-700 sm:py-5" aria-label="Mobile navigation">
-      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-[#073b5d]" href="/">Home</a>
-      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-[#073b5d]" href="/about">About</a>
+      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-brand" href="/">Home</a>
+      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-brand" href="/about">About</a>
       <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm" data-mobile-services>
-        <button class="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-[#10202c] transition hover:bg-cyan-50" type="button" aria-expanded="false" aria-controls="mobile-services-panel" data-accordion-trigger>
+        <button class="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-strong transition hover:bg-cyan-50" type="button" aria-expanded="false" aria-controls="mobile-services-panel" data-accordion-trigger>
           <span>Services</span>
-          <span class="grid size-8 place-items-center rounded-full bg-slate-100 text-[#073b5d]">
+          <span class="grid size-8 place-items-center rounded-full bg-slate-100 text-brand">
             <ChevronDown size={18} class="transition duration-300" data-accordion-icon />
           </span>
         </button>
         <div id="mobile-services-panel" class="grid max-h-0 gap-3 overflow-hidden px-3 transition-all duration-300 ease-out" data-accordion-panel>
-          <a class="mt-3 rounded-lg bg-[#073b5d] px-4 py-3 text-center font-semibold text-white shadow-sm transition hover:bg-[#0a527f]" href="/services">All Services</a>
+          <a class="mt-3 rounded-lg bg-brand px-4 py-3 text-center font-semibold text-white shadow-sm transition hover:bg-brand-strong" href="/services">All Services</a>
           {serviceNavigation.map((service, index) => {
             const Icon = service.icon;
             return (
               <div class="rounded-lg border border-slate-200 bg-slate-50">
                 <button class="flex w-full items-center justify-between gap-3 px-3 py-3 text-left transition hover:bg-white" type="button" aria-expanded="false" aria-controls={`mobile-service-${index}`} data-nested-trigger>
                   <span class="flex min-w-0 items-center gap-3">
-                    <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-[#073b5d] shadow-sm"><Icon size={18} /></span>
-                    <span class="truncate text-[15px] font-semibold text-[#10202c]">{service.title}</span>
+                    <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-brand shadow-sm"><Icon size={18} /></span>
+                    <span class="truncate text-[15px] font-semibold text-strong">{service.title}</span>
                   </span>
-                  <ChevronDown size={17} class="shrink-0 text-[#073b5d] transition duration-300" data-nested-icon />
+                  <ChevronDown size={17} class="shrink-0 text-brand transition duration-300" data-nested-icon />
                 </button>
                 <div id={`mobile-service-${index}`} class="grid max-h-0 gap-1 overflow-hidden px-3 transition-all duration-300 ease-out" data-nested-panel>
-                  <a class="mt-1 rounded-md bg-white px-3 py-2.5 text-[14px] font-semibold text-[#073b5d] shadow-sm" href={`/services/${service.slug}`}>{service.title} Overview</a>
-                  {service.subServices.map((subService) => <a class="rounded-md px-3 py-2.5 text-[14px] font-medium leading-5 text-slate-600 transition hover:bg-white hover:text-[#073b5d]" href={`/services/${subService.slug}`}>{subService.title}</a>)}
+                  <a class="mt-1 rounded-md bg-white px-3 py-2.5 text-[14px] font-semibold text-brand shadow-sm" href={`/services/${service.slug}`}>{service.title} Overview</a>
+                  {service.subServices.map((subService) => <a class="rounded-md px-3 py-2.5 text-[14px] font-medium leading-5 text-slate-600 transition hover:bg-white hover:text-brand" href={`/services/${subService.slug}`}>{subService.title}</a>)}
                 </div>
               </div>
             );
           })}
-          <a class="mb-3 rounded-lg border border-cyan-100 bg-cyan-50 px-4 py-3 text-center font-semibold text-[#073b5d] transition hover:bg-cyan-100" href="/contact">Get Free Quote</a>
+          <a class="mb-3 rounded-lg border border-cyan-100 bg-cyan-50 px-4 py-3 text-center font-semibold text-brand transition hover:bg-cyan-100" href="/contact">Get Free Quote</a>
         </div>
       </div>
-      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-[#073b5d]" href="/projects">Projects</a>
-      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-[#073b5d]" href="/blog">Blog</a>
-      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-[#073b5d]" href="/faq">FAQ</a>
-      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-[#073b5d]" href="/contact">Contact</a>
+      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-brand" href="/projects">Projects</a>
+      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-brand" href="/blog">Blog</a>
+      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-brand" href="/faq">FAQ</a>
+      <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-brand" href="/contact">Contact</a>
+      <div class="theme-toggle flex w-fit rounded-full border border-slate-200 bg-white/90 p-1 shadow-sm backdrop-blur" role="group" aria-label="Theme preference">
+        <button class="theme-toggle__button" type="button" data-theme-option="light" aria-label="Use light mode" aria-pressed="false"><Sun size={17} /></button>
+        <button class="theme-toggle__button" type="button" data-theme-option="dark" aria-label="Use dark mode" aria-pressed="false"><Moon size={17} /></button>
+        <button class="theme-toggle__button" type="button" data-theme-option="system" aria-label="Use system theme" aria-pressed="true"><Monitor size={17} /></button>
+      </div>
       <div class="mt-2 grid grid-cols-2 gap-3">
-        <a class="rounded-full border border-slate-200 px-4 py-3 text-center text-[#073b5d] transition hover:bg-cyan-50" href={`tel:${company.phone.replace(/\s/g, '')}`}>Call</a>
-        <a class="rounded-full bg-[#073b5d] px-4 py-3 text-center text-white shadow-sm transition hover:bg-[#0a527f]" href="/contact">Quote</a>
+        <a class="rounded-full border border-slate-200 px-4 py-3 text-center text-brand transition hover:bg-cyan-50" href={`tel:${company.phone.replace(/\s/g, '')}`}>Call</a>
+        <a class="rounded-full bg-brand px-4 py-3 text-center text-white shadow-sm transition hover:bg-brand-strong" href="/contact">Quote</a>
       </div>
     </nav>
   </div>
