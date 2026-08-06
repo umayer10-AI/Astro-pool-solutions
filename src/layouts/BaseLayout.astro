@@ -23,37 +23,32 @@ const schemas = [
 ];
 ---
 <!doctype html>
-<html lang="en" data-theme="light" data-theme-choice="system">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script is:inline>
       (() => {
         const storageKey = 'aqua-theme';
-        const validThemes = ['light', 'dark', 'system'];
         const root = document.documentElement;
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
 
-        const readChoice = () => {
+        const readTheme = () => {
           try {
             const stored = localStorage.getItem(storageKey);
-            return validThemes.includes(stored) ? stored : 'system';
+            return stored === 'dark' || stored === 'light' ? stored : 'light';
           } catch {
-            return 'system';
+            return 'light';
           }
         };
 
-        const applyTheme = (choice) => {
-          const resolved = choice === 'system' ? (media.matches ? 'dark' : 'light') : choice;
-          root.dataset.theme = resolved;
-          root.dataset.themeChoice = choice;
-          root.style.colorScheme = resolved;
-          const themeColor = resolved === 'dark' ? '#07131d' : '#073b5d';
-          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor);
-          window.__aquaTheme = { choice, resolved };
+        const applyTheme = (theme) => {
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#07131d' : '#073b5d');
+          window.__aquaTheme = { theme };
         };
 
-        applyTheme(readChoice());
+        applyTheme(readTheme());
       })();
     </script>
     <title>{pageTitle(title)}</title>
@@ -93,35 +88,30 @@ const schemas = [
     <script>
       (() => {
         const storageKey = 'aqua-theme';
-        const validThemes = ['light', 'dark', 'system'];
         const root = document.documentElement;
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
         const buttons = [...document.querySelectorAll('[data-theme-option]')];
 
-        const readChoice = () => {
+        const readTheme = () => {
           try {
             const stored = localStorage.getItem(storageKey);
-            return validThemes.includes(stored) ? stored : 'system';
+            return stored === 'dark' || stored === 'light' ? stored : 'light';
           } catch {
-            return 'system';
+            return 'light';
           }
         };
 
-        const writeChoice = (choice) => {
+        const writeTheme = (theme) => {
           try {
-            if (choice === 'system') localStorage.removeItem(storageKey);
-            else localStorage.setItem(storageKey, choice);
+            localStorage.setItem(storageKey, theme);
           } catch {}
         };
 
-        const applyTheme = (choice, animate = false) => {
-          const resolved = choice === 'system' ? (media.matches ? 'dark' : 'light') : choice;
-          root.dataset.theme = resolved;
-          root.dataset.themeChoice = choice;
-          root.style.colorScheme = resolved;
-          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#07131d' : '#073b5d');
+        const applyTheme = (theme, animate = false) => {
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#07131d' : '#073b5d');
           buttons.forEach((button) => {
-            const active = button.dataset.themeOption === choice;
+            const active = button.dataset.themeOption === theme;
             button.setAttribute('aria-pressed', String(active));
             button.classList.toggle('is-active', active);
           });
@@ -129,23 +119,19 @@ const schemas = [
             root.classList.add('theme-switching');
             window.setTimeout(() => root.classList.remove('theme-switching'), 380);
           }
-          window.__aquaTheme = { choice, resolved };
+          window.__aquaTheme = { theme };
         };
 
         buttons.forEach((button) => {
           button.addEventListener('click', () => {
-            const choice = button.dataset.themeOption;
-            if (!validThemes.includes(choice)) return;
-            writeChoice(choice);
-            applyTheme(choice, true);
+            const theme = button.dataset.themeOption;
+            if (theme !== 'dark' && theme !== 'light') return;
+            writeTheme(theme);
+            applyTheme(theme, true);
           });
         });
 
-        media.addEventListener('change', () => {
-          if (readChoice() === 'system') applyTheme('system', true);
-        });
-
-        applyTheme(readChoice());
+        applyTheme(readTheme());
         window.requestAnimationFrame(() => root.classList.add('theme-ready'));
       })();
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

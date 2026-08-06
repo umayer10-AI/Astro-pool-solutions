@@ -1,12 +1,12 @@
 ---
-import { ChevronDown, Menu, Monitor, Moon, Phone, Sun, X } from '@lucide/astro';
+import { ChevronDown, Menu, Moon, Phone, Sun, X } from '@lucide/astro';
 import { company, serviceNavigation } from '../data/site.js';
 ---
 <header class="sticky top-0 z-50 border-b border-white/20 bg-white/90 backdrop-blur-xl">
   <div class="container-page flex h-20 items-center justify-between gap-4 sm:gap-6">
     <a href="/" class="flex items-center gap-3" aria-label={`${company.name} home`}>
       <span class="grid size-11 place-items-center rounded-lg bg-brand font-semibold text-white">AT</span>
-      <span>
+      <span class="brand-wordmark">
         <span class="block text-lg font-semibold leading-5 text-strong">Aqua Pool</span>
         <span class="block text-xs font-medium uppercase text-aqua">Pools Singapore</span>
       </span>
@@ -56,22 +56,20 @@ import { company, serviceNavigation } from '../data/site.js';
       <a class="hover:text-brand" href="/contact">Contact</a>
     </nav>
 
-    <div class="hidden items-center gap-3 lg:flex">
-      <div class="theme-toggle hidden rounded-full border border-slate-200 bg-white/90 p-1 shadow-sm backdrop-blur lg:flex" role="group" aria-label="Theme preference">
-        <button class="theme-toggle__button" type="button" data-theme-option="light" aria-label="Use light mode" aria-pressed="false"><Sun size={17} /></button>
-        <button class="theme-toggle__button" type="button" data-theme-option="dark" aria-label="Use dark mode" aria-pressed="false"><Moon size={17} /></button>
-        <button class="theme-toggle__button" type="button" data-theme-option="system" aria-label="Use system theme" aria-pressed="true"><Monitor size={17} /></button>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="theme-toggle flex rounded-full border border-slate-200 bg-white/90 p-1 shadow-sm backdrop-blur" role="group" aria-label="Theme preference">
+        <button class="theme-toggle__button" type="button" data-theme-option="light" aria-label="Use light mode" aria-pressed="true"><Sun class="theme-toggle__icon" size={18} /></button>
+        <button class="theme-toggle__button" type="button" data-theme-option="dark" aria-label="Use dark mode" aria-pressed="false"><Moon class="theme-toggle__icon" size={18} /></button>
       </div>
-      <a class="grid size-11 place-items-center rounded-full border border-slate-200 text-brand transition hover:bg-cyan-50" href={`tel:${company.phone.replace(/\s/g, '')}`} aria-label={`Call ${company.name}`}>
+      <a class="hidden size-11 place-items-center rounded-full border border-slate-200 text-brand transition hover:bg-cyan-50 lg:grid" href={`tel:${company.phone.replace(/\s/g, '')}`} aria-label={`Call ${company.name}`}>
         <Phone size={19} />
       </a>
-      <a class="rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-strong" href="/contact">Get Free Quote</a>
+      <a class="hidden rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-strong lg:inline-flex" href="/contact">Get Free Quote</a>
+      <button class="relative grid size-11 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-brand shadow-sm transition hover:bg-cyan-50 lg:hidden" data-menu-button aria-label="Open menu" aria-expanded="false">
+        <Menu class="menu-open" size={22} />
+        <X class="menu-close hidden" size={22} />
+      </button>
     </div>
-
-    <button class="relative grid size-11 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-brand shadow-sm transition hover:bg-cyan-50 lg:hidden" data-menu-button aria-label="Open menu" aria-expanded="false">
-      <Menu class="menu-open" size={22} />
-      <X class="menu-close hidden" size={22} />
-    </button>
   </div>
 
   <div class="mobile-menu-shell max-h-0 overflow-y-auto border-t border-slate-200 bg-white/95 opacity-0 shadow-2xl shadow-slate-950/10 backdrop-blur-xl transition-all duration-300 ease-out lg:hidden" data-mobile-menu aria-hidden="true">
@@ -112,11 +110,7 @@ import { company, serviceNavigation } from '../data/site.js';
       <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-brand" href="/blog">Blog</a>
       <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-brand" href="/faq">FAQ</a>
       <a class="rounded-lg px-4 py-3 transition hover:bg-cyan-50 hover:text-brand" href="/contact">Contact</a>
-      <div class="theme-toggle flex w-fit rounded-full border border-slate-200 bg-white/90 p-1 shadow-sm backdrop-blur" role="group" aria-label="Theme preference">
-        <button class="theme-toggle__button" type="button" data-theme-option="light" aria-label="Use light mode" aria-pressed="false"><Sun size={17} /></button>
-        <button class="theme-toggle__button" type="button" data-theme-option="dark" aria-label="Use dark mode" aria-pressed="false"><Moon size={17} /></button>
-        <button class="theme-toggle__button" type="button" data-theme-option="system" aria-label="Use system theme" aria-pressed="true"><Monitor size={17} /></button>
-      </div>
+
       <div class="mt-2 grid grid-cols-2 gap-3">
         <a class="rounded-full border border-slate-200 px-4 py-3 text-center text-brand transition hover:bg-cyan-50" href={`tel:${company.phone.replace(/\s/g, '')}`}>Call</a>
         <a class="rounded-full bg-brand px-4 py-3 text-center text-white shadow-sm transition hover:bg-brand-strong" href="/contact">Quote</a>
