@@ -19,7 +19,7 @@ import { company, serviceNavigation } from '../data/site.js';
         <button class="inline-flex items-center gap-1 hover:text-brand" aria-haspopup="true" aria-expanded="false">
           Services <ChevronDown size={16} class="transition group-hover:rotate-180" />
         </button>
-        <div class="invisible absolute left-1/2 top-[72px] max-h-[calc(100vh-110px)] w-[calc(100vw-32px)] max-w-[1080px] -translate-x-1/2 translate-y-2 overflow-y-auto rounded-lg border border-slate-200 bg-white p-5 opacity-0 shadow-2xl shadow-slate-950/15 transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+        <div class="invisible absolute left-1/2 top-[72px] max-h-[calc(100vh-110px)] w-[calc(100vw-32px)] max-w-[1080px] -translate-x-1/2 translate-y-2 overflow-y-auto services-dropdown rounded-lg border border-slate-200 p-5 opacity-0 shadow-2xl shadow-slate-950/15 transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
           <div class="mb-4 flex items-center justify-between gap-4 border-b border-slate-200 pb-4">
             <a class="text-base font-semibold text-brand hover:text-accent" href="/services">All Services</a>
             <a class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-strong" href="/contact">Get Free Quote</a>
@@ -28,7 +28,7 @@ import { company, serviceNavigation } from '../data/site.js';
             {serviceNavigation.map((service) => {
               const Icon = service.icon;
               return (
-                <div class="rounded-lg border border-slate-100 p-4 transition hover:border-cyan-200 hover:bg-cyan-50">
+                <div class="service-menu-card rounded-lg border border-slate-100 p-4 transition hover:border-cyan-200 hover:bg-cyan-50">
                   <div class="mb-3 flex items-center gap-3">
                     <span class="grid size-9 place-items-center rounded-lg bg-brand text-white"><Icon size={18} /></span>
                     <a class="font-semibold text-strong hover:text-brand" href={`/services/${service.slug}`}>{service.title}</a>
@@ -37,7 +37,7 @@ import { company, serviceNavigation } from '../data/site.js';
                   <div class="grid gap-1">
                     {service.subServices.map((subService) => (
                       <a
-                        class="rounded-md px-2 py-1.5 text-sm font-medium text-slate-600 hover:bg-white hover:text-brand"
+                        class="service-submenu-link rounded-md px-2 py-1.5 text-sm font-medium text-slate-600"
                         href={`/services/${subService.slug}`}
                       >
                         {subService.title}
