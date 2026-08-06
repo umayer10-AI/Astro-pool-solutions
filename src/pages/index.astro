@@ -41,7 +41,8 @@ import { faqSchema } from '../lib/seo.js';
     <div class="container-page grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {trustBadges.map((badge) => {
         const Icon = badge.icon;
-        return <div class="flex items-center gap-3 rounded-lg bg-slate-50 p-4"><Icon class="text-accent" size={20} /><span class="font-semibold text-slate-700">{badge.title}</span></div>;
+        const isWhatsApp = badge.title.includes('WhatsApp');
+        return <div class="flex items-center gap-3 rounded-lg bg-slate-50 p-4"><Icon class:list={[isWhatsApp ? 'text-whatsapp' : 'text-accent']} size={20} /><span class="font-semibold text-slate-700">{badge.title}</span></div>;
       })}
     </div>
   </section>
@@ -51,7 +52,7 @@ import { faqSchema } from '../lib/seo.js';
       <div>
         <SectionHeader eyebrow="Aqua Pool Solutions" title="A refined pool partner for Singapore properties." text="We combine practical engineering with discreet service standards, supporting everything from private pool upgrades to estate-wide maintenance programs." />
         <div class="grid gap-3 sm:grid-cols-2">
-          {['BizSAFE Level 3 / Star ready site practices', 'PUB water efficiency and licensed plumber coordination', 'HDB / BCA / MCST compliance planning', 'WhatsApp Business quote response'].map((item) => <p class="flex items-center gap-2 font-semibold text-slate-700"><CheckCircle2 class="text-accent" size={19} /> {item}</p>)}
+          {['BizSAFE Level 3 / Star ready site practices', 'PUB water efficiency and licensed plumber coordination', 'HDB / BCA / MCST compliance planning', 'WhatsApp Business quote response'].map((item) => <p class="flex items-center gap-2 font-semibold text-slate-700"><CheckCircle2 class:list={[item.includes('WhatsApp') ? 'text-whatsapp' : 'text-accent']} size={19} /> {item}</p>)}
         </div>
       </div>
       <div class="grid grid-cols-2 gap-4">

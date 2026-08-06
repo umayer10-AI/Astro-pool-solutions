@@ -15,7 +15,8 @@ import { company, contactItems, serviceAreas, serviceCategories, trustBadges } f
       <div class="mt-6 grid gap-3">
         {contactItems.map((item) => {
           const Icon = item.icon;
-          return <a class="flex items-center gap-3 text-slate-300 hover:text-white" href={item.href}><Icon size={18} /> {item.label}</a>;
+          const isWhatsApp = item.label === 'WhatsApp' || item.href.includes('wa.me');
+          return <a class="group flex items-center gap-3 text-slate-300 hover:text-white" href={item.href}><Icon class:list={[isWhatsApp && 'text-whatsapp transition group-hover:text-whatsapp']} size={18} /> {item.label}</a>;
         })}
       </div>
     </div>

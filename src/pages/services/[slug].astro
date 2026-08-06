@@ -33,11 +33,11 @@ const breadcrumbs = [
         <h1 class="text-5xl font-semibold leading-tight text-strong md:text-6xl">{service.title} Singapore</h1>
         <p class="mt-6 text-xl leading-9 text-slate-600">{service.intro || service.description}</p>
         <div class="mt-6 flex flex-wrap gap-2">
-          {['Singapore-wide', 'MCST-ready', 'WhatsApp quote', 'Clear service report'].map((item) => <span class="rounded-full bg-cyan-50 px-4 py-2 text-sm font-semibold text-brand">{item}</span>)}
+          {['Singapore-wide', 'MCST-ready', 'WhatsApp quote', 'Clear service report'].map((item) => <span class:list={['rounded-full px-4 py-2 text-sm font-semibold', item.includes('WhatsApp') ? 'bg-whatsapp-soft text-whatsapp-strong' : 'bg-cyan-50 text-brand']}>{item}</span>)}
         </div>
         <div class="mt-8 flex flex-wrap gap-3">
           <a class="rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5" href="/contact">Get Free Quote</a>
-          <a class="rounded-full border border-emerald-200 bg-emerald-50 px-6 py-3 font-semibold text-accent-strong transition hover:-translate-y-0.5" href="https://wa.me/6581836772?text=Hi%20Aqua%20Pool%20Solutions%2C%20I%20need%20a%20quote%20for%20pool%20service." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+          <a class="rounded-full border border-whatsapp-soft bg-whatsapp-soft px-6 py-3 font-semibold text-whatsapp-strong transition hover:-translate-y-0.5 hover:border-whatsapp-soft" href="https://wa.me/6581836772?text=Hi%20Aqua%20Pool%20Solutions%2C%20I%20need%20a%20quote%20for%20pool%20service." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
           {category && <a class="rounded-full border border-slate-300 px-6 py-3 font-semibold text-brand transition hover:-translate-y-0.5" href={`/services/${category.slug}`}>View Category</a>}
         </div>
       </div>

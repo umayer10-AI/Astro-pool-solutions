@@ -13,7 +13,8 @@ import { contactItems } from '../data/site.js';
         <div class="mt-8 grid gap-3">
           {contactItems.map((item) => {
             const Icon = item.icon;
-            return <a class="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-4 font-semibold text-slate-700 hover:text-brand" href={item.href}><Icon class="text-accent" size={20} /> {item.label}</a>;
+            const isWhatsApp = item.label === 'WhatsApp' || item.href.includes('wa.me');
+            return <a class:list={['flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-4 font-semibold text-slate-700 hover:text-brand', isWhatsApp && 'hover:border-whatsapp-soft']} href={item.href}><Icon class:list={[isWhatsApp ? 'text-whatsapp' : 'text-accent']} size={20} /> {item.label}</a>;
           })}
         </div>
       </div>

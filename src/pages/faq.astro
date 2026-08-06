@@ -150,9 +150,10 @@ const quickContacts = [
         <div class="grid gap-4 sm:grid-cols-2">
           {quickContacts.map((item) => {
             const Icon = item.icon;
+            const isWhatsApp = item.label === 'WhatsApp';
             return (
-              <a class="group rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-cyan-200 hover:shadow-xl hover:shadow-cyan-950/10" href={item.href} target={item.label === 'WhatsApp' ? '_blank' : undefined} rel={item.label === 'WhatsApp' ? 'noopener noreferrer' : undefined}>
-                <span class="grid size-11 place-items-center rounded-lg bg-cyan-50 text-brand transition group-hover:bg-brand group-hover:text-white"><Icon size={21} /></span>
+              <a class:list={['group rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-cyan-200 hover:shadow-xl hover:shadow-cyan-950/10', isWhatsApp && 'hover:border-whatsapp-soft']} href={item.href} target={isWhatsApp ? '_blank' : undefined} rel={isWhatsApp ? 'noopener noreferrer' : undefined}>
+                <span class:list={['grid size-11 place-items-center rounded-lg transition group-hover:text-white', isWhatsApp ? 'bg-whatsapp-soft text-whatsapp group-hover:bg-whatsapp' : 'bg-cyan-50 text-brand group-hover:bg-brand']}><Icon size={21} /></span>
                 <p class="mt-4 text-sm font-semibold uppercase text-slate-500">{item.label}</p>
                 <p class="mt-1 break-words text-lg font-semibold text-strong">{item.value}</p>
               </a>
